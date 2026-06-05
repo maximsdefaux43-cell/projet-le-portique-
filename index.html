@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#F7F4EE"/>
+  <title>Le Portique — Carte des Boissons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#F7F4EE;--white:#FDFCF9;--sage:#2A3D2B;--sage-mid:#3D5640;--gold:#B8893A;--gold-lt:#D4A855;--ink:#1A1E18;--muted:#7A8276;--border:rgba(42,61,43,.10);--sh:0 2px 16px rgba(42,61,43,.08)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);min-height:100dvh;overflow-x:hidden;padding-bottom:40px}
+    .hero{position:relative;height:260px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:32px}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,30,24,0) 20%,rgba(26,30,24,.75) 100%),url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80') center/cover;animation:zoom 18s ease-in-out infinite alternate}
+    @keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+    .hero-wave{position:absolute;bottom:-1px;left:0;right:0;height:36px}
+    .hero-wave path{fill:var(--cream)}
+    .hero-cnt{position:relative;text-align:center;color:#fff;animation:up .7s .1s both}
+    .hero-eye{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px}
+    .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,10vw,52px);font-weight:300;letter-spacing:6px;text-transform:uppercase;line-height:1}
+    .hero-sub{margin-top:8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+    .cat-nav{position:sticky;top:0;z-index:100;background:rgba(247,244,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 4px;animation:dn .5s .2s both}
+    .cat-nav::-webkit-scrollbar{display:none}
+    .cat-pill{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 14px 8px;font-size:11px;font-weight:500;letter-spacing:.5px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;text-decoration:none;transition:color .2s,border-color .2s;white-space:nowrap}
+    .cat-pill .ico{font-size:18px;line-height:1}
+    .cat-pill.active,.cat-pill:hover{color:var(--sage);border-bottom-color:var(--gold)}
+    .sec{padding:0 16px}
+    .sec-hd{display:flex;align-items:center;gap:10px;padding:24px 0 16px}
+    .sec-hd-ico{font-size:20px}
+    .sec-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--sage);letter-spacing:.5px}
+    .sec-line{flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent)}
+    .sig-scroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 12px;margin:0 -16px;padding-left:16px;padding-right:16px}
+    .sig-scroll::-webkit-scrollbar{display:none}
+    .sig-card{flex-shrink:0;width:190px;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 4px 20px rgba(42,61,43,.15);animation:up .5s both}
+    .sig-card:nth-child(1){animation-delay:.05s}.sig-card:nth-child(2){animation-delay:.15s}
+    .sig-img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .5s}
+    .sig-card:active .sig-img{transform:scale(1.04)}
+    .sig-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,30,24,.88) 0%,rgba(26,30,24,0) 55%)}
+    .sig-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#fff;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+    .sig-body{position:absolute;bottom:0;left:0;right:0;padding:14px 14px 16px;color:#fff}
+    .sig-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;line-height:1.1}
+    .sig-desc{font-size:11px;color:rgba(255,255,255,.7);margin-top:3px;line-height:1.35}
+    .sig-price{margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold-lt)}
+    .drink-list{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+    .drink-card{background:var(--white);border-radius:14px;overflow:hidden;display:flex;border:1px solid var(--border);box-shadow:var(--sh);animation:up .4s both;transition:transform .15s}
+    .drink-card:active{transform:scale(.98)}
+    .drink-card:nth-child(1){animation-delay:.04s}.drink-card:nth-child(2){animation-delay:.09s}.drink-card:nth-child(3){animation-delay:.14s}.drink-card:nth-child(4){animation-delay:.19s}.drink-card:nth-child(5){animation-delay:.24s}.drink-card:nth-child(6){animation-delay:.29s}
+    .drink-thumb{width:88px;height:88px;object-fit:cover;flex-shrink:0}
+    .drink-body{padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;flex:1;min-width:0}
+    .drink-name{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.2}
+    .drink-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+    .drink-price{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);margin-top:6px;align-self:flex-end}
+    .pression{background:linear-gradient(135deg,var(--sage) 0%,var(--sage-mid) 100%);border-radius:16px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(42,61,43,.2)}
+    .pression::after{content:'🍺';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:42px;opacity:.2}
+    .pression-lbl{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold-lt);margin-bottom:4px}
+    .pression-name{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;font-weight:400}
+    .pression-prices{display:flex;gap:10px;margin-top:8px}
+    .pression-sz{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:12px;color:rgba(255,255,255,.85)}
+    .wine-tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--white);border-radius:12px;padding:4px;border:1px solid var(--border)}
+    .wine-tab{flex:1;text-align:center;padding:8px 4px;border-radius:9px;font-size:11.5px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
+    .wine-tab.active{background:var(--sage);color:#fff}
+    .wine-panel{display:none}.wine-panel.active{display:block}
+    .soft-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .soft-tile{background:var(--white);border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--sh);animation:up .4s both}
+    .soft-tile:nth-child(1){animation-delay:.04s}.soft-tile:nth-child(2){animation-delay:.10s}.soft-tile:nth-child(3){animation-delay:.16s}.soft-tile:nth-child(4){animation-delay:.22s}.soft-tile:nth-child(5){animation-delay:.28s}.soft-tile:nth-child(6){animation-delay:.34s}
+    .soft-img{width:100%;height:90px;object-fit:cover;display:block}
+    .soft-body{padding:10px 10px 12px}
+    .soft-name{font-size:12.5px;font-weight:500;color:var(--ink);line-height:1.2}
+    .soft-desc{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+    .soft-price{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold);margin-top:6px}
+    .cafe-card{background:var(--white);border-radius:14px;overflow:hidden;display:flex;border:1px solid var(--border);box-shadow:var(--sh);margin-bottom:10px;animation:up .4s both;transition:transform .15s}
+    .cafe-card:active{transform:scale(.98)}
+    .cafe-card:nth-child(1){animation-delay:.04s}.cafe-card:nth-child(2){animation-delay:.09s}.cafe-card:nth-child(3){animation-delay:.14s}.cafe-card:nth-child(4){animation-delay:.19s}.cafe-card:nth-child(5){animation-delay:.24s}
+    .cafe-thumb{width:88px;height:88px;object-fit:cover;flex-shrink:0}
+    .cafe-body{padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+    .cafe-name{font-size:13.5px;font-weight:500;color:var(--ink)}
+    .cafe-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+    .cafe-price{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);margin-top:6px;align-self:flex-end}
+    .footer{text-align:center;padding:32px 20px 20px;border-top:1px solid var(--border);margin-top:16px}
+    .footer-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:5px;text-transform:uppercase;color:var(--sage)}
+    .footer-line{width:32px;height:1px;background:var(--gold);margin:10px auto}
+    .footer-info{font-size:11px;color:var(--muted);line-height:1.7}
+    .footer-note{margin-top:12px;font-size:10.5px;color:#bbb}
+    @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes dn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-wave" viewBox="0 0 390 36" preserveAspectRatio="none"><path d="M0,26 C80,0 200,40 390,16 L390,36 L0,36 Z"/></svg>
+  <div class="hero-cnt">
+    <p class="hero-eye">Royan · Front de Mer</p>
+    <h1 class="hero-title">Le Portique</h1>
+    <p class="hero-sub">Carte des boissons</p>
+  </div>
+</header>
+
+<nav class="cat-nav" id="catNav">
+  <a class="cat-pill active" href="#cocktails"><span class="ico">🍹</span>Cocktails</a>
+  <a class="cat-pill" href="#bieres"><span class="ico">🍺</span>Bières</a>
+  <a class="cat-pill" href="#vins"><span class="ico">🍷</span>Vins</a>
+  <a class="cat-pill" href="#softs"><span class="ico">🥤</span>Softs</a>
+  <a class="cat-pill" href="#cafes"><span class="ico">☕</span>Cafés</a>
+</nav>
+
+<main>
+<section class="sec" id="cocktails">
+  <div class="sec-hd"><span class="sec-hd-ico">🍹</span><h2 class="sec-title">Cocktails</h2><div class="sec-line"></div></div>
+  <div class="sig-scroll">
+    <div class="sig-card">
+      <img class="sig-img" src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=400&q=80" alt="Mojito">
+      <div class="sig-ov"></div><span class="sig-badge">★ Signature</span>
+      <div class="sig-body"><div class="sig-name">Mojito</div><div class="sig-desc">Rhum blanc, menthe fraîche,<br>citron vert, sucre de canne</div><div class="sig-price">10 €</div></div>
+    </div>
+    <div class="sig-card">
+      <img class="sig-img" src="https://images.unsplash.com/photo-1587223962930-cb7f31384c19?auto=format&fit=crop&w=400&q=80" alt="Piña Colada">
+      <div class="sig-ov"></div><span class="sig-badge">★ Signature</span>
+      <div class="sig-body"><div class="sig-name">Piña Colada</div><div class="sig-desc">Rhum blanc, crème de coco,<br>ananas frais, citron</div><div class="sig-price">11 €</div></div>
+    </div>
+  </div>
+  <div class="drink-list" style="margin-top:14px">
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1609951651556-5334e2706168?auto=format&fit=crop&w=200&q=80" alt="Spritz">
+      <div class="drink-body"><div><div class="drink-name">Spritz</div><div class="drink-desc">Aperol, Prosecco, eau gazeuse, orange</div></div><div class="drink-price">9 €</div></div>
+    </div>
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1560508180-03f285f67ded?auto=format&fit=crop&w=200&q=80" alt="Sex on the Beach">
+      <div class="drink-body"><div><div class="drink-name">Sex on the Beach</div><div class="drink-desc">Vodka, pêche, jus d'orange, cranberry</div></div><div class="drink-price">10 €</div></div>
+    </div>
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1641744563043-0e6ebb56bbe7?auto=format&fit=crop&w=200&q=80" alt="Gin Tonic">
+      <div class="drink-body"><div><div class="drink-name">Gin Tonic</div><div class="drink-desc">Gin London Dry, tonic, citron, concombre</div></div><div class="drink-price">9 €</div></div>
+    </div>
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1582106245687-cbb466a9f07f?auto=format&fit=crop&w=200&q=80" alt="Tequila Sunrise">
+      <div class="drink-body"><div><div class="drink-name">Tequila Sunrise</div><div class="drink-desc">Tequila, jus d'orange, grenadine</div></div><div class="drink-price">10 €</div></div>
+    </div>
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?auto=format&fit=crop&w=200&q=80" alt="Cosmopolitan">
+      <div class="drink-body"><div><div class="drink-name">Cosmopolitan</div><div class="drink-desc">Vodka, triple sec, cranberry, citron vert</div></div><div class="drink-price">10 €</div></div>
+    </div>
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1576930956894-3c2c2a77ab55?auto=format&fit=crop&w=200&q=80" alt="Kir Royal">
+      <div class="drink-body"><div><div class="drink-name">Kir Royal</div><div class="drink-desc">Crème de cassis, Champagne brut</div></div><div class="drink-price">8.50 €</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bieres">
+  <div class="sec-hd"><span class="sec-hd-ico">🍺</span><h2 class="sec-title">Bières</h2><div class="sec-line"></div></div>
+  <div class="pression">
+    <div class="pression-lbl">À la pression</div>
+    <div class="pression-name">Budweiser</div>
+    <div class="pression-prices"><span class="pression-sz">25 cl — 3.50 €</span><span class="pression-sz">50 cl — 5.80 €</span></div>
+  </div>
+  <div class="drink-list">
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=200&q=80" alt="Heineken">
+      <div class="drink-body"><div><div class="drink-name">Heineken 33 cl</div><div class="drink-desc">Lager blonde, 5% — bouteille</div></div><div class="drink-price">4.50 €</div></div>
+    </div>
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=200&q=80" alt="Leffe">
+      <div class="drink-body"><div><div class="drink-name">Leffe Blonde 33 cl</div><div class="drink-desc">Bière d'abbaye, 6.6%</div></div><div class="drink-price">5 €</div></div>
+    </div>
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1471023959820-a99bf8b1df2c?auto=format&fit=crop&w=200&q=80" alt="Corona">
+      <div class="drink-body"><div><div class="drink-name">Corona Extra 33 cl</div><div class="drink-desc">Lager mexicaine, servie avec citron</div></div><div class="drink-price">5.50 €</div></div>
+    </div>
+    <div class="drink-card">
+      <img class="drink-thumb" src="https://images.unsplash.com/photo-1584225064785-c62a8b43d148?auto=format&fit=crop&w=200&q=80" alt="Sans alcool">
+      <div class="drink-body"><div><div class="drink-name">Bière sans alcool 33 cl</div><div class="drink-desc">Heineken 0.0</div></div><div class="drink-price">4 €</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="vins">
+  <div class="sec-hd"><span class="sec-hd-ico">🍷</span><h2 class="sec-title">Vins</h2><div class="sec-line"></div></div>
+  <div class="wine-tabs" id="wineTabs">
+    <div class="wine-tab active" data-panel="rouge">🔴 Rouge</div>
+    <div class="wine-tab" data-panel="blanc">⚪ Blanc</div>
+    <div class="wine-tab" data-panel="rose">🌸 Rosé</div>
+    <div class="wine-tab" data-panel="bulles">🫧 Bulles</div>
+  </div>
+  <div class="wine-panel active" id="panel-rouge">
+    <div class="drink-list">
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=200&q=80" alt="Bordeaux"><div class="drink-body"><div><div class="drink-name">Bordeaux AOC — Verre</div><div class="drink-desc">Cabernet-Sauvignon, tanins fondus</div></div><div class="drink-price">5.50 €</div></div></div>
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=200&q=80" alt="Carafe rouge"><div class="drink-body"><div><div class="drink-name">Bordeaux — Carafe 50 cl</div><div class="drink-desc">Château Lapouyade, millésime 2022</div></div><div class="drink-price">13 €</div></div></div>
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=200&q=80" alt="Côtes du Rhône"><div class="drink-body"><div><div class="drink-name">Côtes du Rhône — Bouteille</div><div class="drink-desc">Grenache, Syrah — notes épicées</div></div><div class="drink-price">22 €</div></div></div>
+    </div>
+  </div>
+  <div class="wine-panel" id="panel-blanc">
+    <div class="drink-list">
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1560148218-1a83060f7b32?auto=format&fit=crop&w=200&q=80" alt="Muscadet"><div class="drink-body"><div><div class="drink-name">Muscadet — Verre</div><div class="drink-desc">Sec, minéral, accord fruits de mer</div></div><div class="drink-price">5 €</div></div></div>
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1574634534894-89d7576c8259?auto=format&fit=crop&w=200&q=80" alt="Sauvignon"><div class="drink-body"><div><div class="drink-name">Sauvignon — Carafe 50 cl</div><div class="drink-desc">Val de Loire, notes d'agrumes</div></div><div class="drink-price">12 €</div></div></div>
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1513618827672-0d7c5ad591b1?auto=format&fit=crop&w=200&q=80" alt="Chablis"><div class="drink-body"><div><div class="drink-name">Chablis — Bouteille</div><div class="drink-desc">Chardonnay Bourgogne, très sec</div></div><div class="drink-price">28 €</div></div></div>
+    </div>
+  </div>
+  <div class="wine-panel" id="panel-rose">
+    <div class="drink-list">
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1567529692333-de9fd6772897?auto=format&fit=crop&w=200&q=80" alt="Provence"><div class="drink-body"><div><div class="drink-name">Côtes de Provence — Verre</div><div class="drink-desc">Rosé pâle, frais et fruité</div></div><div class="drink-price">5.50 €</div></div></div>
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?auto=format&fit=crop&w=200&q=80" alt="Carafe rosé"><div class="drink-body"><div><div class="drink-name">Provence — Carafe 50 cl</div><div class="drink-desc">Notes de pêche blanche, grenade</div></div><div class="drink-price">13 €</div></div></div>
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=200&q=80" alt="Bandol"><div class="drink-body"><div><div class="drink-name">Bandol Rosé — Bouteille</div><div class="drink-desc">Mourvèdre, grand cru de Provence</div></div><div class="drink-price">32 €</div></div></div>
+    </div>
+  </div>
+  <div class="wine-panel" id="panel-bulles">
+    <div class="drink-list">
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=200&q=80" alt="Champagne"><div class="drink-body"><div><div class="drink-name">Champagne — Flûte</div><div class="drink-desc">Brut, Champagne AOC</div></div><div class="drink-price">9 €</div></div></div>
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1559526642-c3f001ea68ee?auto=format&fit=crop&w=200&q=80" alt="Champagne rosé"><div class="drink-body"><div><div class="drink-name">Champagne Rosé — Flûte</div><div class="drink-desc">Demi-sec, notes de fraise</div></div><div class="drink-price">10 €</div></div></div>
+      <div class="drink-card"><img class="drink-thumb" src="https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?auto=format&fit=crop&w=200&q=80" alt="Prosecco"><div class="drink-body"><div><div class="drink-name">Prosecco — Bouteille</div><div class="drink-desc">Glera, Vénétie, extra dry</div></div><div class="drink-price">24 €</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="softs">
+  <div class="sec-hd"><span class="sec-hd-ico">🥤</span><h2 class="sec-title">Softs &amp; Jus</h2><div class="sec-line"></div></div>
+  <div class="soft-grid">
+    <div class="soft-tile"><img class="soft-img" src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=300&q=80" alt="Orange"><div class="soft-body"><div class="soft-name">Jus d'Orange</div><div class="soft-desc">Pressé maison, 25 cl</div><div class="soft-price">4.50 €</div></div></div>
+    <div class="soft-tile"><img class="soft-img" src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=300&q=80" alt="Limonade"><div class="soft-body"><div class="soft-name">Limonade Maison</div><div class="soft-desc">Citron, menthe, gazeuse</div><div class="soft-price">4 €</div></div></div>
+    <div class="soft-tile"><img class="soft-img" src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=300&q=80" alt="Smoothie"><div class="soft-body"><div class="soft-name">Smoothie Fruits Rouges</div><div class="soft-desc">Fraise, framboise, groseille</div><div class="soft-price">5.50 €</div></div></div>
+    <div class="soft-tile"><img class="soft-img" src="https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=300&q=80" alt="Coca"><div class="soft-body"><div class="soft-name">Coca-Cola / Light</div><div class="soft-desc">33 cl, en boîte</div><div class="soft-price">3.50 €</div></div></div>
+    <div class="soft-tile"><img class="soft-img" src="https://images.unsplash.com/photo-1560023907-5753b9d38028?auto=format&fit=crop&w=300&q=80" alt="Mangue"><div class="soft-body"><div class="soft-name">Jus de Mangue</div><div class="soft-desc">Nectar pur fruit, 25 cl</div><div class="soft-price">4 €</div></div></div>
+    <div class="soft-tile"><img class="soft-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=300&q=80" alt="Eau"><div class="soft-body"><div class="soft-name">Eau Minérale</div><div class="soft-desc">Evian ou Perrier, 50 cl</div><div class="soft-price">3 €</div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="cafes">
+  <div class="sec-hd"><span class="sec-hd-ico">☕</span><h2 class="sec-title">Cafés &amp; Infusions</h2><div class="sec-line"></div></div>
+  <div class="cafe-card"><img class="cafe-thumb" src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=200&q=80" alt="Espresso"><div class="cafe-body"><div><div class="cafe-name">Espresso</div><div class="cafe-desc">Blend arabica, serré ou allongé</div></div><div class="cafe-price">2 €</div></div></div>
+  <div class="cafe-card"><img class="cafe-thumb" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=200&q=80" alt="Cappuccino"><div class="cafe-body"><div><div class="cafe-name">Café Crème / Cappuccino</div><div class="cafe-desc">Mousse de lait maison</div></div><div class="cafe-price">3 €</div></div></div>
+  <div class="cafe-card"><img class="cafe-thumb" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=200&q=80" alt="Café glacé"><div class="cafe-body"><div><div class="cafe-name">Café Glacé</div><div class="cafe-desc">Espresso, lait froid, glaçons</div></div><div class="cafe-price">3.50 €</div></div></div>
+  <div class="cafe-card"><img class="cafe-thumb" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=200&q=80" alt="Thé"><div class="cafe-body"><div><div class="cafe-name">Thé &amp; Infusions</div><div class="cafe-desc">Earl Grey, menthe, camomille, vert</div></div><div class="cafe-price">3 €</div></div></div>
+  <div class="cafe-card"><img class="cafe-thumb" src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=200&q=80" alt="Chocolat"><div class="cafe-body"><div><div class="cafe-name">Chocolat Chaud</div><div class="cafe-desc">Valrhona 70%, lait entier</div></div><div class="cafe-price">3.50 €</div></div></div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-logo">Le Portique</div>
+  <div class="footer-line"></div>
+  <div class="footer-info">12 Front de Mer · 17200 Royan<br>Votre serveur est disponible pour toute commande</div>
+  <div class="footer-note">Les prix sont TTC · Service non compris</div>
+</footer>
+
+<script>
+  const sections=['cocktails','bieres','vins','softs','cafes'];
+  const pills=document.querySelectorAll('.cat-pill');
+  window.addEventListener('scroll',()=>{
+    let cur=sections[0];
+    sections.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-90)cur=id});
+    pills.forEach(p=>p.classList.toggle('active',p.getAttribute('href')==='#'+cur));
+  },{passive:true});
+  pills.forEach(p=>p.addEventListener('click',()=>{
+    pills.forEach(x=>x.classList.remove('active'));p.classList.add('active');
+    p.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  }));
+  document.querySelectorAll('.wine-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.wine-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.wine-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-'+tab.dataset.panel).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
